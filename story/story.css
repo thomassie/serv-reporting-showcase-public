@@ -1,0 +1,140 @@
+/* Annual report as a story: layout and marks. Same layout pattern as "From Syria to Germany":
+   wide, the text steps in a narrow column on the left and the graphic held in view on the right;
+   narrow (container up to 860px), the graphic held at the top and the steps scrolling over its
+   lower part as cards. Everything is scoped under .sv. Light theme only: the SERV palette is
+   validated for light backgrounds.
+   One meaning per colour (see story.js): ink, aqua, blue, red, grey. */
+@font-face { font-family: "Fira Sans"; src: url("assets/FiraSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("assets/FiraSans-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("assets/FiraSans-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root { color-scheme: light; }
+body { margin: 0; background: #fff; }
+
+.sv {
+  --paper: #fff; --ink: #4A4A49; --muted: #6F706F; --rule: #E8E8E8; --soft: #F5F5F5;
+  --red: #D70814; --blue: #1F5596; --aqua: #189EA9; --grey: #8E8E8D;
+  --gap: clamp(1.5rem, 4vw, 3.5rem); --sticky-top: 0px;
+  container: sv / inline-size;
+  font-family: "Fira Sans", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.5; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.sv *, .sv *::before, .sv *::after { box-sizing: border-box; }
+.sv p, .sv h1, .sv h2 { margin: 0; }
+.sv a { color: var(--blue); }
+.sv .wrap { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+.sv .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sv .eyebrow { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sv .note { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
+.sv .error { padding: 2rem 0; color: var(--red); }
+
+/* ---------- Masthead ---------- */
+/* the title is a page of its own: one screen high, the logo at the top, the title block in the middle */
+.sv .masthead { display: grid; grid-template-rows: auto 1fr; gap: 0; min-height: 100vh; min-height: 100svh; padding-block: clamp(1.5rem, 4vw, 2.5rem); }
+.sv .masthead__logo { justify-self: end; height: auto; }
+.sv .masthead__title { align-self: center; display: grid; gap: 0.75rem; padding-bottom: 12vh; }
+.sv h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.05; font-weight: 700; }
+.sv .lede { font-size: clamp(1.125rem, 2.2vw, 1.5rem); line-height: 1.35; max-width: 44rem; }
+.sv .notice { max-width: 44rem; margin-top: 0.75rem; padding: 0.75rem 1rem; background: var(--soft); border-left: 3px solid var(--red); font-size: 0.875rem; }
+
+/* "Start", held at the top right from the first chapter on (sticky: .sv is a container, so fixed would not hold) */
+.sv .totop { position: sticky; top: var(--sticky-top); height: 0; z-index: 5; }
+.sv .totop a { position: absolute; top: 0.9rem; right: clamp(1rem, 4vw, 2.5rem); display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.2rem 0.5rem; background: var(--paper); color: var(--muted); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em;
+  text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+.sv .totop a.is-on { opacity: 1; visibility: visible; }
+.sv .totop a:hover, .sv .totop a:focus-visible { color: var(--ink); }
+.sv .totop path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- The story ---------- */
+.sv .story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); position: relative; border-top: 1px solid var(--rule); }
+.sv .story__steps { grid-column: 1; grid-row: 1; min-width: 0; padding-bottom: 40vh; }
+.sv .story__graphic { grid-column: 2; grid-row: 1; position: sticky; top: var(--sticky-top); height: calc(100vh - var(--sticky-top));
+  display: flex; flex-direction: column; justify-content: center; padding-block: 1rem; min-width: 0; }   /* the figure sits in the middle of the screen */
+.sv .story__figure { flex: 0 1 auto; max-height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.sv .story__head { display: grid; gap: 0.25rem; }
+.sv .story__title { font-weight: 500; font-size: 1.25rem; line-height: 1.25; }
+.sv .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; min-height: 1.4rem; font-size: 0.8125rem; color: var(--muted); }
+.sv .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.sv .sw { display: inline-block; width: 12px; height: 12px; flex: none; }
+.sv .legend .mk { flex: none; }
+.sv .ln { display: inline-block; width: 18px; height: 0; flex: none; border-top: 2px dashed var(--ink); background: none !important; }
+.sv .chart { position: relative; width: 100%; flex: 0 1 540px; min-height: 220px; }
+.sv .chart svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; }   /* drawn to the box, never sizing it */
+
+.sv .chapter { padding-top: calc(22vh + min(720px, 100vh)); }   /* with the step's 78vh: a screen plus the graphic's height, so the graphic is out before the heading comes in (story.js: leave) */
+.sv .chapter:first-child { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.sv .chapter__num { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sv .chapter h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; font-weight: 700; }
+.sv .chapter h2::after { content: ""; display: block; width: 2.5rem; height: 3px; margin-top: 0.6rem; background: var(--red); }
+.sv .step { min-height: 78vh; display: grid; align-content: start; padding-block: 1.5rem; }
+.sv .step:first-of-type { min-height: 60vh; padding-top: 1rem; }
+.sv .step__text { display: grid; gap: 0.75rem; max-width: 26rem; }
+
+/* ---------- Marks ---------- */
+.sv .c-ink { fill: var(--ink); background: var(--ink); }
+.sv .c-grey { fill: var(--grey); background: var(--grey); }
+.sv .c-blue { fill: var(--blue); background: var(--blue); }
+.sv .c-red { fill: var(--red); background: var(--red); }
+.sv .c-aqua { fill: var(--aqua); background: var(--aqua); }
+.sv .chart rect.hit { fill: transparent; }
+.sv .chart rect.seg { stroke: var(--paper); stroke-width: 1px; }
+.sv .grid line { stroke: var(--rule); }
+.sv .grid line.is-zero, .sv .grid-zero { stroke: var(--grey); }
+.sv .chart text { font-family: inherit; font-size: 12px; fill: var(--muted); }
+.sv .chart text.val, .sv .chart tspan.val { fill: var(--ink); font-weight: 500; }
+.sv .chart text.name { fill: var(--ink); font-size: 13px; }
+.sv .chart text.name.is-on, .sv .chart text.xl.is-on { fill: var(--ink); font-weight: 700; }
+.sv .chart text.xl { font-size: 11.5px; }
+.sv .chart text.figure__value { font-weight: 700; fill: var(--ink); letter-spacing: -0.02em; }
+.sv .chart text.figure__prior { font-size: clamp(1.125rem, 2.6cqi, 1.75rem); fill: var(--muted); }
+.sv .chart .link { fill: none; stroke: var(--grey); stroke-width: 1px; }
+.sv .chart .ceiling { fill: none; stroke: var(--ink); stroke-width: 1.5px; stroke-dasharray: 5 4; }
+
+/* tiles: a few figures, each with its change */
+.sv .tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; align-content: start; padding-top: 0.5rem; }
+.sv .tile { display: grid; gap: 0.15rem; padding: 1rem; background: var(--soft); border-top: 3px solid transparent; opacity: 0.5; transition: opacity 0.3s, border-color 0.3s; }
+.sv .tile.is-on { opacity: 1; border-top-color: var(--red); }
+.sv .tile__label { font-size: 0.8125rem; color: var(--muted); line-height: 1.25; min-height: 2.5em; }
+.sv .tile__value { font-size: clamp(1.5rem, 3.4cqi, 2.5rem); font-weight: 700; line-height: 1.1; }
+.sv .tile__value small { font-size: 0.8125rem; font-weight: 400; color: var(--muted); }
+.sv .tile__change { font-size: 0.875rem; font-weight: 500; }
+.sv .tile__change span { font-weight: 400; color: var(--muted); }
+
+/* tooltip */
+.sv .tooltip { position: absolute; z-index: 3; display: grid; gap: 0.15rem; min-width: 9rem; max-width: 17rem; padding: 0.5rem 0.65rem; background: var(--paper);
+  border: 1px solid var(--rule); box-shadow: 0 6px 24px rgb(0 0 0 / 0.12); font-size: 0.8125rem; line-height: 1.35; pointer-events: none; }
+.sv .tooltip[hidden] { display: none; }
+.sv .tooltip span { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+.sv .tooltip b { color: var(--ink); font-weight: 500; }
+
+/* ---------- Method ---------- */
+.sv .method { display: grid; gap: 0.9rem; max-width: 44rem; padding-block: clamp(3rem, 8vw, 6rem); border-top: 1px solid var(--rule); }
+.sv .method h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.sv .method summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; }
+.sv .method table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin-top: 0.5rem; }
+.sv .method th, .sv .method td { padding: 0.3rem 0.5rem 0.3rem 0; text-align: left; border-bottom: 1px solid var(--rule); font-weight: 400; }
+.sv .method th { color: var(--muted); border-bottom-color: var(--grey); }
+.sv .method .n { text-align: right; padding-right: 1rem; }
+
+/* ---------- Narrow: the graphic on top, cards scroll over its lower part ---------- */
+@container sv (max-width: 860px) {
+  .sv .story { display: block; }
+  .sv .story__graphic { height: calc(100svh - var(--sticky-top)); z-index: 0; justify-content: flex-start; padding-block: 0.75rem 0.5rem; background: var(--paper); }
+  .sv .story__figure { flex: 1 1 auto; }
+  .sv .story__title { font-size: 1.0625rem; }
+  .sv .chart { flex: 1 1 0; max-height: 46svh; min-height: 200px; }
+  .sv .story__steps { position: relative; z-index: 1; margin-top: calc(var(--sticky-top) - 100svh); padding-bottom: 50svh; pointer-events: none; }
+  .sv .step__text, .sv .chapter__head { pointer-events: auto; }
+  .sv .chapter, .sv .chapter:first-child { padding-top: 0; }
+  .sv .chapter__head { margin: 70svh 0 0; padding: 0.9rem 1.1rem; background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 6px 24px rgb(0 0 0 / 0.08); }
+  .sv .step, .sv .step:first-of-type { min-height: 92svh; align-content: end; padding-bottom: 6svh; }
+  .sv .step__text { max-width: none; padding: 1rem 1.1rem; background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 6px 24px rgb(0 0 0 / 0.08); }
+  .sv .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; align-content: start; }
+  .sv .tile { padding: 0.5rem 0.6rem; }
+  .sv .tile__label { min-height: 0; }
+  .sv .tile__value { font-size: 1.375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv .step__text, .sv .tile { transition: none; }
+}
