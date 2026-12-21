@@ -205,12 +205,24 @@
       ] },
     ];
 
+    // Where a chapter's figures stand in the other two versions. The addresses hold on the published site;
+    // a page opened from disk has no report next to it and names the places without linking.
+    const ONLINE = /^https?:$/.test(location.protocol);
+    const doc = (file, label) => (ONLINE ? `<a href="${esc(file)}">${label}</a>` : label);
+    const refOf = (c) => {
+      const s = D.sections.find((r) => r.id === c.id);
+      if (!s) return '';
+      const sheets = s.sheets.split(', ');
+      return `<p class="ref">Zum Nachschlagen: ${doc(D.meta.files.pdf, 'Bericht (PDF)')}, ${s.pdf_number ? `Kapitel ${esc(s.pdf_number)} ` : ''}«${esc(s.pdf_title)}» ·
+        ${doc(D.meta.files.xlsx, 'Arbeitsmappe (Excel)')}, ${sheets.length > 1 ? 'Blätter' : 'Blatt'} ${sheets.map((x) => `«${esc(x)}»`).join(' und ')}</p>`;
+    };
+
     const STEPS = [];
     $('steps').innerHTML = CH.map((c) => `
       <section class="chapter" id="sv-ch-${c.id}" aria-labelledby="sv-h-${c.id}">
         <div class="chapter__head"><p class="chapter__num">Kapitel ${c.n}</p><h2 id="sv-h-${c.id}">${esc(c.title)}</h2></div>
-        ${c.steps.map((s) => { const i = STEPS.push({ ...s, ch: c }) - 1;
-          return `<div class="step" data-i="${i}"><div class="step__text">${s.text}<p class="sr">Grafik: ${esc(s.alt)}</p></div></div>`; }).join('')}
+        ${c.steps.map((s, k) => { const i = STEPS.push({ ...s, ch: c }) - 1;
+          return `<div class="step" data-i="${i}"><div class="step__text">${s.text}${k === c.steps.length - 1 ? refOf(c) : ''}<p class="sr">Grafik: ${esc(s.alt)}</p></div></div>`; }).join('')}
       </section>`).join('');
 
     // ---------- method ----------
@@ -223,7 +235,7 @@
       <details><summary>Erfolgsrechnung und Bilanz ${fy} mit Grundlage (Mio. CHF)</summary>
         <table><thead><tr><th>Posten</th><th class="n">${fy}</th><th>Grundlage</th></tr></thead>
         <tbody>${basisRows(D.income)}${basisRows(D.balance)}</tbody></table></details>
-      <p>Dieselben Zahlen stehen im klassischen Jahresbericht (PDF): Beide lesen aus derselben Auswertung.</p>`;
+      <p>Dieselben Zahlen stehen im klassischen ${doc(D.meta.files.pdf, 'Jahresbericht (PDF)')} und in der ${doc(D.meta.files.xlsx, 'Arbeitsmappe (Excel)')}: Alle drei lesen aus derselben Auswertung.</p>`;
 
     // ---------- the graphic ----------
     const chart = $('chart');

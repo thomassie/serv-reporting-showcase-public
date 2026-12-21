@@ -5,8 +5,56 @@ window.SERV_STORY_DATA =
     "py": 2024,
     "report_date": "30. Juni 2026",
     "ceiling_next": 16000,
-    "ceiling": 14000
+    "ceiling": 14000,
+    "files": {
+      "pdf": "../jahresbericht-2025.pdf",
+      "xlsx": "../jahresbericht-2025.xlsx"
+    }
   },
+  "sections": [
+    {
+      "id": "year",
+      "pdf_number": "",
+      "pdf_title": "Auf einen Blick",
+      "sheets": "Kennzahlen"
+    },
+    {
+      "id": "result",
+      "pdf_number": "1",
+      "pdf_title": "Erfolgsrechnung",
+      "sheets": "Erfolgsrechnung"
+    },
+    {
+      "id": "balance",
+      "pdf_number": "2",
+      "pdf_title": "Bilanz",
+      "sheets": "Bilanz"
+    },
+    {
+      "id": "premiums",
+      "pdf_number": "3.1",
+      "pdf_title": "Prämien",
+      "sheets": "Prämien"
+    },
+    {
+      "id": "claims",
+      "pdf_number": "3.2",
+      "pdf_title": "Schäden",
+      "sheets": "Schäden, Schadenaufwand"
+    },
+    {
+      "id": "stock",
+      "pdf_number": "3.3",
+      "pdf_title": "Bestand",
+      "sheets": "Bestand"
+    },
+    {
+      "id": "outlook",
+      "pdf_number": "4",
+      "pdf_title": "Ausblick 2026",
+      "sheets": "Ausblick"
+    }
+  ],
   "key": [
     {
       "label": "Exposure per 31.12.",

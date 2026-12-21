@@ -26,6 +26,7 @@ body { margin: 0; background: #fff; }
 .sv .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .sv .eyebrow { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .sv .note { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
+.sv .ref { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); padding-top: 0.6rem; border-top: 1px solid var(--rule); }
 .sv .error { padding: 2rem 0; color: var(--red); }
 
 /* ---------- Masthead ---------- */
