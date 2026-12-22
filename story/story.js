@@ -86,7 +86,7 @@
     const h1 = { fy: of(D.outlook.half_year, fy), next: of(D.outlook.half_year, fy + 1) };
 
     $('h1').textContent = `Das Geschäftsjahr ${fy}`;
-    $('lede').textContent = `Mehr Geschäft, weniger Ergebnis: woher die Zahlen des Jahres ${fy} kommen, warum sie sich bewegt haben und was für ${fy + 1} schon feststeht.`;
+    $('lede').textContent = `Mehr Geschäft, aber ein tieferes Ergebnis: Diese Seite führt Schritt für Schritt durch das Geschäftsjahr ${fy}. Sie zeigt, wie die Zahlen zustande kommen, weshalb sie sich verändert haben und was für ${fy + 1} bereits feststeht.`;
 
     // ---------- the steps ----------
     // scene: which graphic; focus / show / late: what the graphic emphasises at this step (read by the scene's update);
@@ -109,98 +109,110 @@
     const CH = [
       { n: 1, id: 'year', title: 'Das Jahr in drei Zahlen', steps: [
         { scene: 'figure', kpi: 'exposure',
-          text: `<p>Ende ${fy} beträgt das Exposure <strong>${mrd(exposure.current)} CHF</strong>. Das sind ${pct(Math.abs(exposure.change_rel))} ${moreLess(exposure.change)} als ein Jahr zuvor.</p>`,
+          text: `<p>Das Exposure ist die Summe aller Risiken, für die die Versicherung einsteht: die laufenden Policen und die Zusagen, die sie bereits gegeben hat.</p>
+                 <p>Ende ${fy} beläuft es sich auf <strong>${mrd(exposure.current)} CHF</strong>. Das sind ${pct(Math.abs(exposure.change_rel))} ${moreLess(exposure.change)} als ein Jahr zuvor.</p>`,
           alt: `Exposure ${mrd(exposure.current)} CHF; Vorjahr ${mrd(exposure.prior)} CHF.` },
         { scene: 'figure', kpi: 'booked',
-          text: `<p>Die Prämienerlöse erreichen <strong>${mio(booked.current)} CHF</strong>, ${pct(Math.abs(booked.change_rel))} ${moreLess(booked.change)} als ${py}.</p>`,
+          text: `<p>Die Prämienerlöse sind die Prämien für die Policen, die im Lauf des Jahres ausgestellt wurden.</p>
+                 <p>${fy} belaufen sie sich auf <strong>${mio(booked.current)} CHF</strong>, ${pct(Math.abs(booked.change_rel))} ${moreLess(booked.change)} als ${py}.</p>`,
           alt: `Prämienerlöse ${mio(booked.current)} CHF; Vorjahr ${mio(booked.prior)} CHF.` },
         { scene: 'figure', kpi: 'result',
-          text: `<p>Das Geschäftsjahr schliesst mit einem Unternehmenserfolg von <strong>${mio(result.fy)} CHF</strong>. Im Vorjahr waren es ${mio(result.py)} CHF.</p>`,
+          text: `<p>Unter dem Strich bleibt ein Unternehmenserfolg von <strong>${mio(result.fy)} CHF</strong>. Im Vorjahr lag er bei ${mio(result.py)} CHF.</p>`,
           alt: `Unternehmenserfolg ${mio(result.fy)} CHF; Vorjahr ${mio(result.py)} CHF.` },
         { scene: 'results', focus: [py, fy],
-          text: `<p>Mehr Geschäft, weniger Ergebnis: Das ist kein Widerspruch. Das Ergebnis einer Exportrisikoversicherung schwankt stark, seit ${D.results[0].year} zwischen <strong>${mio(worst.mio)} CHF</strong> (${worst.year}) und <strong>${mio(best.mio)} CHF</strong> (${best.year}).</p>
-                 <p>Die nächsten Kapitel zeigen, was es ${fy} bewegt hat.</p>`,
+          text: `<p>Mehr Geschäft und trotzdem ein tieferes Ergebnis: Bei einer Exportrisikoversicherung ist das nichts Ungewöhnliches, denn ihr Ergebnis schwankt von Jahr zu Jahr stark.</p>
+                 <p>Die Grafik zeigt den Unternehmenserfolg seit ${D.results[0].year}. Er reicht von <strong>${mio(worst.mio)} CHF</strong> im Jahr ${worst.year} bis <strong>${mio(best.mio)} CHF</strong> im Jahr ${best.year}.</p>
+                 <p>Woran es ${fy} lag, zeigen die folgenden Kapitel der Reihe nach.</p>`,
           alt: `Unternehmenserfolg pro Jahr von ${D.results[0].year} bis ${fy}; ${py} und ${fy} hervorgehoben.` },
       ] },
       { n: 2, id: 'result', title: 'Das Ergebnis', steps: [
         { scene: 'bridge', show: 1, focus: 0,
-          text: `<p>Ausgangspunkt ist das Ergebnis ${py}: <strong>${mio(result.py)} CHF</strong>.</p>`,
+          text: `<p>Die Grafik baut sich in diesem Kapitel Schritt für Schritt auf. Sie beginnt links mit dem Ergebnis des Jahres ${py}, <strong>${mio(result.py)} CHF</strong>.</p>
+                 <p>Säule für Säule kommt hinzu, was das Ergebnis ${fy} erhöht oder gesenkt hat.</p>`,
           alt: `Brücke vom Ergebnis ${py} zum Ergebnis ${fy}; erster Balken: ${mio(result.py)} CHF.` },
         { scene: 'bridge', show: 2, focus: 1,
-          text: `<p>Die verdienten Prämien tragen <strong>${signed(bridgeOf('Verdiente Prämien'))} Mio. CHF</strong> bei. Das ist wenig, gemessen am Wachstum der Prämienerlöse. Warum, zeigt das nächste Kapitel.</p>`,
+          text: `<p>Zuerst die verdienten Prämien: Sie verändern das Ergebnis um <strong>${signed(bridgeOf('Verdiente Prämien'))} Mio. CHF</strong>.</p>
+                 <p>Gemessen daran, wie stark die Prämienerlöse gewachsen sind, ist das wenig. Weshalb das so ist, erklärt das Kapitel «Prämien».</p>`,
           alt: `Verdiente Prämien: ${signed(bridgeOf('Verdiente Prämien'))} Mio. CHF.` },
         { scene: 'bridge', show: 3, focus: 2,
-          text: `<p>Der grösste Schritt ist der Schadenaufwand: <strong>${signed(bridgeOf('Schadenaufwand'))} Mio. CHF</strong>. Er beträgt ${mio(expenseTotal.current)} CHF, nach ${mio(expenseTotal.prior)} CHF im Vorjahr.</p>
-                 <p class="note">Der Schadenaufwand ${fy} ist kalibriert: Er ist so gesetzt, dass das Jahr mit dem publizierten Ergebnis schliesst.</p>`,
+          text: `<p>Den Ausschlag gibt der Schadenaufwand. Er beläuft sich auf ${mio(expenseTotal.current)} CHF, nach ${mio(expenseTotal.prior)} CHF im Vorjahr, und verändert das Ergebnis damit um <strong>${signed(bridgeOf('Schadenaufwand'))} Mio. CHF</strong>.</p>
+                 <p>Kein anderer Posten fällt annähernd so stark ins Gewicht.</p>
+                 <p class="note">Der Schadenaufwand ${fy} ist kalibriert: Er ist so angesetzt, dass das Jahr mit dem publizierten Ergebnis schliesst.</p>`,
           alt: `Schadenaufwand: ${signed(bridgeOf('Schadenaufwand'))} Mio. CHF, der grösste Schritt.` },
         { scene: 'bridge', show: 7, focus: [3, 4, 5, 6],
-          text: `<p>Umschuldungen, Kosten und Zinsen senken das Ergebnis zusammen um <strong>${num(-otherBridge)} Mio. CHF</strong>. Die Erträge aus Umschuldungsabkommen laufen ab, und die Geldanlagen bringen bei tieferen Zinsen weniger ein.</p>`,
+          text: `<p>Hinzu kommen mehrere kleinere Posten: die Umschuldungen, die Kosten, der Finanzerfolg und die Zinsen. Zusammen senken sie das Ergebnis um weitere <strong>${num(-otherBridge)} Mio. CHF</strong>.</p>
+                 <p>Die Erträge aus den Umschuldungsabkommen laufen nach und nach aus, und die Geldanlagen werfen bei tieferen Zinsen weniger ab.</p>`,
           alt: `Umschuldungen, Personal- und Sachaufwand, Finanzerfolg und Zinsertrag: zusammen ${signed(otherBridge)} Mio. CHF.` },
         { scene: 'bridge', show: 8, focus: 7,
-          text: `<p>Es bleiben <strong>${mio(result.fy)} CHF</strong>. Das Ergebnis ist positiv, und der Rückgang hat vor allem einen Grund: die Schäden.</p>`,
+          text: `<p>Am Ende steht das Ergebnis ${fy}: <strong>${mio(result.fy)} CHF</strong>.</p>
+                 <p>Es ist weiterhin positiv, und der Rückgang hat im Wesentlichen eine Ursache: die Schäden.</p>`,
           alt: `Letzter Balken: Ergebnis ${fy}, ${mio(result.fy)} CHF.` },
       ] },
       { n: 3, id: 'premiums', title: 'Prämien', steps: [
         { scene: 'premiumYears', focus: [fy],
-          text: `<p>${fy} wurden <strong>${mio(booked.current)} CHF</strong> Prämien gebucht, aber nur <strong>${mio(earned.current)} CHF</strong> verdient.</p>
-                 <p>Die Prämie wird bei der Ausstellung einer Police eingenommen. Zum Ertrag wird sie erst über die Deckungszeit.</p>`,
+          text: `<p>${fy} hat die Versicherung Prämien von <strong>${mio(booked.current)} CHF</strong> gebucht, verdient hat sie aber nur <strong>${mio(earned.current)} CHF</strong>. Die Grafik stellt die beiden Grössen für jedes Jahr nebeneinander.</p>
+                 <p>Der Unterschied hat einen einfachen Grund: Die Prämie wird eingenommen, sobald eine Police ausgestellt ist. Verdient ist sie erst, wenn die Versicherung das Risiko auch getragen hat, also nach und nach über die Jahre der Deckung.</p>`,
           alt: `Gebuchte und verdiente Prämien pro Jahr; ${fy}: ${mio(booked.current)} CHF gebucht, ${mio(earned.current)} CHF verdient.` },
         { scene: 'vintages', focus: [newVintage.vintage],
-          text: `<p>20 Prozent einer Prämie gelten sofort als verdient, der Rest verteilt sich über die Laufzeit.</p>
-                 <p>Vom Neugeschäft ${fy} stammen deshalb erst <strong>${mio(newVintage.current)} CHF</strong> der verdienten Prämien, also ${pct(newVintage.current / earnedTotal)}. Der grössere Teil kommt aus Policen früherer Jahre.</p>`,
+          text: `<p>20 Prozent jeder Prämie gelten sofort als verdient, der Rest verteilt sich über die Laufzeit der Police.</p>
+                 <p>Die Grafik zeigt, aus welchen Jahrgängen die verdienten Prämien ${fy} stammen. Das Neugeschäft des Jahres steuert erst <strong>${mio(newVintage.current)} CHF</strong> bei, also ${pct(newVintage.current / earnedTotal)}. Der grössere Teil stammt aus Policen, die in früheren Jahren ausgestellt wurden.</p>`,
           alt: `Verdiente Prämien ${fy} nach Ausstellungsjahr der Police; Neugeschäft des Jahres: ${mio(newVintage.current)} CHF.` },
         { scene: 'contracted', focus: [fy + 1],
-          text: `<p>Der Rest ist nicht verloren. Er steht als unverdiente Prämie in der Bilanz: <strong>${mio(unearned.current, 0)} CHF</strong> Ende ${fy}, ${num(unearned.current - unearned.prior)} Mio. mehr als ein Jahr zuvor.</p>
-                 <p>Diese Prämien werden in den kommenden Jahren zu Ertrag, <strong>${mio(D.outlook.contracted_next)} CHF</strong> davon schon ${fy + 1}.</p>`,
+          text: `<p>Der noch nicht verdiente Teil geht nicht verloren. Er steht als unverdiente Prämie in der Bilanz: Ende ${fy} sind es <strong>${mio(unearned.current, 0)} CHF</strong>, ${num(unearned.current - unearned.prior)} Mio. CHF mehr als ein Jahr zuvor.</p>
+                 <p>Die Grafik zeigt, in welchen Jahren diese Prämien zu Ertrag werden. <strong>${mio(D.outlook.contracted_next)} CHF</strong> davon entfallen bereits auf ${fy + 1}.</p>`,
           alt: `Bereits angelegte verdiente Prämien der Jahre ${fy + 1} bis ${D.premiums.contracted[D.premiums.contracted.length - 1].year} aus den Ende ${fy} bestehenden Policen.` },
       ] },
       { n: 4, id: 'claims', title: 'Schäden', steps: [
         { scene: 'flows', focus: [fy],
-          text: `<p>${fy} wurden <strong>${mio(flowFy.paid)} CHF</strong> Schäden bezahlt, ${num(flowFy.paid - flowPy.paid)} Mio. mehr als im Vorjahr. Aus früheren Schäden flossen <strong>${mio(flowFy.recovered)} CHF</strong> zurück.</p>`,
+          text: `<p>${fy} hat die Versicherung Schäden von <strong>${mio(flowFy.paid)} CHF</strong> bezahlt, ${num(flowFy.paid - flowPy.paid)} Mio. CHF mehr als im Vorjahr.</p>
+                 <p>Gleichzeitig sind <strong>${mio(flowFy.recovered)} CHF</strong> zurückgeflossen. Rückflüsse sind Beträge, die die Versicherung aus früher entschädigten Fällen nachträglich zurückerhält.</p>`,
           alt: `Schadenzahlungen und Rückflüsse pro Jahr; ${fy}: ${mio(flowFy.paid)} CHF bezahlt, ${mio(flowFy.recovered)} CHF zurückgeflossen.` },
         { scene: 'cases', focus: [topCase.label],
-          text: `<p>Fast die Hälfte geht auf einen einzigen Fall zurück: ein Geschäft in ${esc(topCase.label)} mit <strong>${mio(topCase.paid)} CHF</strong>, das sind ${pct(topCase.share)} aller Zahlungen des Jahres.</p>
-                 <p>${D.claims.new_cases} Schadenfälle sind ${fy} neu eingetreten.</p>`,
+          text: `<p>Ein einziger Fall prägt das Bild: ein Geschäft in ${esc(topCase.label)}, für das <strong>${mio(topCase.paid)} CHF</strong> ausbezahlt wurden. Das sind ${pct(topCase.share)} aller Schadenzahlungen des Jahres.</p>
+                 <p>Die Grafik zeigt die grössten Fälle einzeln und fasst die übrigen zusammen. Neu eingetreten sind ${fy} insgesamt ${D.claims.new_cases} Schadenfälle.</p>`,
           alt: `Schadenzahlungen ${fy} nach Fall; der grösste Fall, ${topCase.label}: ${mio(topCase.paid)} CHF.` },
         { scene: 'expense', focus: 1,
-          text: `<p>Eine Zahlung ist noch kein Aufwand. Wer entschädigt, erhält eine Forderung gegenüber dem Schuldner. Aufwand entsteht, soweit diese Forderung im Wert berichtigt wird und soweit Rückstellungen gebildet werden.</p>
-                 <p>${fy} kommt beides zusammen: <strong>${mio(-exp('Wertberichtigung auf Forderungen aus Schäden').current)} CHF</strong> Wertberichtigung, und mit dem grösseren Bestand steigen die Rückstellungen.</p>
-                 <p class="note">Die Wertberichtigung ${fy} ist der kalibrierte Wert dieses Berichts.</p>`,
+          text: `<p>Eine Schadenzahlung ist allerdings noch kein Aufwand. Wer einen Schaden entschädigt, erhält dafür eine Forderung gegenüber dem Schuldner. Aufwand entsteht erst in dem Mass, wie diese Forderung im Wert berichtigt werden muss, und wenn Rückstellungen gebildet werden: für gemeldete Schäden und für die Risiken im Bestand.</p>
+                 <p>${fy} trifft beides zusammen: Die Wertberichtigung beträgt <strong>${mio(-exp('Wertberichtigung auf Forderungen aus Schäden').current)} CHF</strong>, und weil der Bestand gewachsen ist, steigen auch die Rückstellungen. In der Grafik steht ${fy} jeweils unten; rote Balken erhöhen den Aufwand.</p>
+                 <p class="note">Die Wertberichtigung ${fy} ist der eine kalibrierte Wert dieses Berichts.</p>`,
           alt: `Zusammensetzung des Schadenaufwands ${fy}: Wertberichtigung ${num(exp('Wertberichtigung auf Forderungen aus Schäden').current)}, Rückstellungen für gemeldete Schäden ${num(releases.current)}, Rückstellungen für Risiken im Bestand ${num(exp('Veränderung Rückstellungen für Risiken im Bestand').current)} Mio. CHF.` },
         { scene: 'expense', focus: 0,
-          text: `<p>Die Ausnahme war das Vorjahr. ${py} wurden grosse Fälle ausbezahlt, für die schon Rückstellungen bestanden: Ihre Auflösung entlastete die Rechnung um <strong>${mio(releases.prior)} CHF</strong>.</p>
-                 <p>Der Schadenaufwand ${py} lag deshalb bei nur ${mio(expenseTotal.prior)} CHF. Gemessen daran ist ${fy} eine Rückkehr zum Üblichen.</p>`,
+          text: `<p>Aussergewöhnlich war nicht ${fy}, sondern das Vorjahr. ${py} wurden grosse Fälle ausbezahlt, für die bereits Rückstellungen bestanden. Diese wurden aufgelöst, was die Rechnung um <strong>${mio(releases.prior)} CHF</strong> entlastete: in der Grafik der blaue Balken.</p>
+                 <p>Der Schadenaufwand ${py} betrug deshalb nur ${mio(expenseTotal.prior)} CHF. So gesehen kehrt ${fy} zum Üblichen zurück.</p>`,
           alt: `Zusammensetzung des Schadenaufwands ${py}: Auflösung von Rückstellungen für gemeldete Schäden von ${mio(releases.prior)} CHF.` },
       ] },
       { n: 5, id: 'stock', title: 'Bestand', steps: [
         { scene: 'exposure', focus: [fy],
-          text: `<p>Ende ${fy} beträgt das Exposure <strong>${mrd(stockFy.exposure)} CHF</strong>. Das sind <strong>${pct(stockFy.ceiling_share)}</strong> des Verpflichtungsrahmens von ${mrd(stockFy.ceiling)} CHF, nach ${pct(stockPy.ceiling_share)} ein Jahr zuvor.</p>`,
+          text: `<p>Ende ${fy} beläuft sich das Exposure auf <strong>${mrd(stockFy.exposure)} CHF</strong>. Die Obergrenze dafür ist der Verpflichtungsrahmen; in der Grafik ist er als Linie eingezeichnet.</p>
+                 <p>Bei einem Rahmen von ${mrd(stockFy.ceiling)} CHF ist er zu <strong>${pct(stockFy.ceiling_share)}</strong> ausgeschöpft, nach ${pct(stockPy.ceiling_share)} ein Jahr zuvor.</p>`,
           alt: `Exposure per Jahresende von ${D.stocks[0].year} bis ${fy} und Verpflichtungsrahmen; ${fy}: ${mrd(stockFy.exposure)} CHF, ${pct(stockFy.ceiling_share)} des Rahmens.` },
         { scene: 'regions', focus: [regionsByChange[0].label, regionsByChange[regionsByChange.length - 1].label],
-          text: `<p>Das Wachstum kommt vor allem aus der Region ${esc(regionsByChange[0].label)} (<strong>${signed(regionsByChange[0].change, 0)} Mio. CHF</strong>). In ${esc(regionsByChange[regionsByChange.length - 1].label)}, der grössten Region, geht das Exposure zurück.</p>
-                 <p>Nach Ländern wächst es am stärksten in ${andList(up.map((c) => esc(c.label)))}; es sinkt vor allem in ${andList(down.map((c) => esc(c.label)))}.</p>`,
+          text: `<p>Woher kommt das Wachstum? Die Grafik zeigt die Veränderung je Region. Am stärksten legt ${esc(regionsByChange[0].label)} zu (<strong>${signed(regionsByChange[0].change, 0)} Mio. CHF</strong>). In ${esc(regionsByChange[regionsByChange.length - 1].label)}, der grössten Region, geht das Exposure dagegen zurück.</p>
+                 <p>Nach Ländern betrachtet wächst es am stärksten in ${andList(up.map((c) => esc(c.label)))}; am deutlichsten sinkt es in ${andList(down.map((c) => esc(c.label)))}.</p>`,
           alt: `Veränderung des Exposures ${fy} nach Region; grösster Zuwachs ${regionsByChange[0].label}, ${signed(regionsByChange[0].change, 0)} Mio. CHF.` },
         { scene: 'industries', focus: [industriesByChange[0].label],
-          text: `<p>Nach Branchen trägt ${esc(industriesByChange[0].label)} den grössten Zuwachs: <strong>${signed(industriesByChange[0].change, 0)} Mio. CHF</strong>, mehr als die Hälfte des gesamten Wachstums.</p>`,
+          text: `<p>Nach Branchen entfällt der grösste Zuwachs auf ${esc(industriesByChange[0].label)}: <strong>${signed(industriesByChange[0].change, 0)} Mio. CHF</strong>, mehr als die Hälfte des gesamten Wachstums.</p>`,
           alt: `Veränderung des Exposures ${fy} nach Branche; grösster Zuwachs ${industriesByChange[0].label}, ${signed(industriesByChange[0].change, 0)} Mio. CHF.` },
       ] },
       { n: 6, id: 'balance', title: 'Bilanz', steps: [
         { scene: 'balance', focus: ['Unverdiente Prämien', 'Rückstellungen', 'Forderungen aus Schäden und Restrukturierungen'],
-          text: `<p>Das Jahr hinterlässt Spuren in der Bilanz. Die unverdienten Prämien wachsen um <strong>${num(bal('Unverdiente Prämien').current - bal('Unverdiente Prämien').prior)} Mio. CHF</strong>, die Rückstellungen um <strong>${num(bal('Rückstellungen').current - bal('Rückstellungen').prior)} Mio. CHF</strong>.</p>
-                 <p>Auf der anderen Seite stehen <strong>${num(bal('Forderungen aus Schäden und Restrukturierungen').current - bal('Forderungen aus Schäden und Restrukturierungen').prior)} Mio. CHF</strong> mehr Forderungen aus Schäden.</p>`,
+          text: `<p>All das schlägt sich in der Bilanz nieder. Auf der Passivseite nehmen die unverdienten Prämien um <strong>${num(bal('Unverdiente Prämien').current - bal('Unverdiente Prämien').prior)} Mio. CHF</strong> zu und die Rückstellungen um <strong>${num(bal('Rückstellungen').current - bal('Rückstellungen').prior)} Mio. CHF</strong>.</p>
+                 <p>Auf der Aktivseite stehen <strong>${num(bal('Forderungen aus Schäden und Restrukturierungen').current - bal('Forderungen aus Schäden und Restrukturierungen').prior)} Mio. CHF</strong> mehr Forderungen aus Schäden: Die Versicherung hat mehr ausbezahlt, als zurückgeflossen ist.</p>`,
           alt: `Bilanz per Ende ${fy}: Aktiven und Passiven von je ${mio(bal('Total Aktiven').current, 0)} CHF, mit den Veränderungen zum Vorjahr.` },
         { scene: 'balance', focus: ['Kapital'],
-          text: `<p>Das Kapital steigt um das Ergebnis auf <strong>${mio(capital.current, 0)} CHF</strong>. Es ist der Puffer für Jahre, in denen die Schäden die Prämien übersteigen.</p>`,
+          text: `<p>Das Kapital wächst um das Jahresergebnis auf <strong>${mio(capital.current, 0)} CHF</strong>.</p>
+                 <p>Es ist das Polster für Jahre, in denen die Schäden höher ausfallen als die Prämien.</p>`,
           alt: `Hervorgehoben: Kapital ${mio(capital.current, 0)} CHF, ${signed(capital.change)} Mio. CHF.` },
       ] },
       { n: 7, id: 'outlook', title: `Ausblick ${fy + 1}`, steps: [
         { scene: 'exposure', late: true, focus: [fy + 0.5],
-          text: `<p>Seit ${fy + 1} gilt ein Verpflichtungsrahmen von ${mrd(D.meta.ceiling_next)} CHF. Die Ausschöpfung fällt dadurch auf <strong>${pct(h1.next.ceiling_share)}</strong>, obwohl das Exposure bis ${esc(D.meta.report_date)} weiter auf <strong>${mrd(h1.next.exposure)} CHF</strong> gestiegen ist.</p>`,
+          text: `<p>Seit ${fy + 1} gilt ein neuer Verpflichtungsrahmen von ${mrd(D.meta.ceiling_next)} CHF.</p>
+                 <p>Die Ausschöpfung sinkt dadurch auf <strong>${pct(h1.next.ceiling_share)}</strong>, obwohl das Exposure bis zum ${esc(D.meta.report_date)} weiter auf <strong>${mrd(h1.next.exposure)} CHF</strong> gestiegen ist.</p>`,
           alt: `Exposure mit dem Stand per ${D.meta.report_date}: ${mrd(h1.next.exposure)} CHF bei einem Rahmen von ${mrd(D.meta.ceiling_next)} CHF.` },
         { scene: 'halfYear', focus: ['earned', 'contracted'],
-          text: `<p>Was schon feststeht: Aus den Ende ${fy} bestehenden Policen sind für ${fy + 1} bereits <strong>${mio(D.outlook.contracted_next)} CHF</strong> verdiente Prämien angelegt.</p>
-                 <p>Im ersten Halbjahr wurden <strong>${mio(h1.next.earned)} CHF</strong> verdient und <strong>${mio(h1.next.paid)} CHF</strong> Schäden bezahlt, etwa so viel wie im ersten Halbjahr ${fy}.</p>
-                 <p class="note">Keine Prognose: Gezeigt ist, was per ${esc(D.meta.report_date)} gebucht ist.</p>`,
+          text: `<p>Ein Teil des Jahres ${fy + 1} steht bereits fest: Aus den Policen, die Ende ${fy} bestanden, werden ${fy + 1} Prämien von <strong>${mio(D.outlook.contracted_next)} CHF</strong> verdient, unabhängig vom Neugeschäft.</p>
+                 <p>Im ersten Halbjahr hat die Versicherung Prämien von <strong>${mio(h1.next.earned)} CHF</strong> verdient und Schäden von <strong>${mio(h1.next.paid)} CHF</strong> bezahlt. Die Kacheln stellen diese Werte dem ersten Halbjahr ${fy} gegenüber.</p>
+                 <p class="note">Das ist keine Prognose: Gezeigt ist, was bis zum ${esc(D.meta.report_date)} gebucht ist.</p>`,
           alt: `Erstes Halbjahr ${fy + 1} im Vergleich zum ersten Halbjahr ${fy}: verdiente Prämien ${mio(h1.next.earned)} CHF, Schadenzahlungen ${mio(h1.next.paid)} CHF.` },
       ] },
     ];
@@ -231,11 +243,11 @@
     $('method').innerHTML = `
       <h2 id="sv-h-method">Grundlagen</h2>
       <p>Policen, Exposure, Prämien, Schadenfälle und Zahlungen sind synthetisch und auf die publizierten Kennzahlen der SERV kalibriert. Erfolgsrechnung und Bilanz ${py} entsprechen den publizierten Schlüsselzahlen. Für ${fy} sind nur das Jahresergebnis und das Kapital publiziert; die übrigen Posten sind <em>abgeleitet</em> (folgen aus den synthetischen Daten), <em>modelliert</em> (nach einer festen Regel fortgeschrieben) oder <em>kalibriert</em>.</p>
-      <p>Kalibriert ist ein einziger Wert: die Bewertung der Forderungen aus Schäden Ende ${fy}. Sie ist so gesetzt, dass das Jahr mit dem publizierten Ergebnis schliesst. Der Schadenaufwand ${fy} ist damit keine unabhängige Schätzung.</p>
+      <p>Kalibriert ist ein einziger Wert: die Bewertung der Forderungen aus Schäden Ende ${fy}. Sie ist so angesetzt, dass das Jahr mit dem publizierten Ergebnis schliesst. Der Schadenaufwand ${fy} ist damit keine unabhängige Schätzung.</p>
       <details><summary>Erfolgsrechnung und Bilanz ${fy} mit Grundlage (Mio. CHF)</summary>
         <table><thead><tr><th>Posten</th><th class="n">${fy}</th><th>Grundlage</th></tr></thead>
         <tbody>${basisRows(D.income)}${basisRows(D.balance)}</tbody></table></details>
-      <p>Dieselben Zahlen stehen im klassischen ${doc(D.meta.files.pdf, 'Jahresbericht (PDF)')} und in der ${doc(D.meta.files.xlsx, 'Arbeitsmappe (Excel)')}: Alle drei lesen aus derselben Auswertung.</p>`;
+      <p>Dieselben Zahlen stehen im klassischen ${doc(D.meta.files.pdf, 'Jahresbericht (PDF)')} und in der ${doc(D.meta.files.xlsx, 'Arbeitsmappe (Excel)')}: Alle drei Fassungen beruhen auf derselben Auswertung.</p>`;
 
     // ---------- the graphic ----------
     const chart = $('chart');
@@ -526,7 +538,7 @@
         draw: drawColumns({ rows: yearRows(D.claims.flows), series: [{ key: 'paid', cls: 'c-ink', label: 'Schadenzahlungen' }, { key: 'recovered', cls: 'c-aqua', label: 'Rückflüsse' }] }) },
       cases: { title: () => `Schadenzahlungen ${fy} nach Fall, Mio. CHF`, key: () => '', note: () => `Fälle sind erfunden. ${SRC}`,
         draw: drawBars({ rows: D.claims.cases.map((c) => ({ label: c.label, detail: c.detail, values: [c.paid] })), series: [{ cls: 'c-ink', label: 'Mio. CHF' }] }) },
-      expense: { title: () => 'Woraus der Schadenaufwand besteht, Mio. CHF',
+      expense: { title: () => 'Wie sich der Schadenaufwand zusammensetzt, Mio. CHF',
         key: () => sw('c-red', 'Aufwand') + sw('c-blue', 'Entlastung') + `<span>oben ${py}, unten ${fy}</span>`,
         note: () => `${py} aus publizierten Werten abgeleitet. ${fy}: Wertberichtigung kalibriert, Rückstellungen modelliert (siehe Grundlagen).`,
         draw: drawBars({ rows: D.expense.map((e) => ({ label: e.line.replace('Veränderung ', '').replace(' aus Schäden', ''), values: [e.prior, e.current] }))
